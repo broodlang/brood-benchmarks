@@ -22,15 +22,15 @@ only at the same `N`.
 
 | | Brood | field |
 |---|---|---|
-| startup (wall) | 15.2 ms | C 2.0, Go 2.3, Python 10.0, Node 17.8, .NET 21.5, Ruby 38.4, Elixir 179.0, Clojure 330.0 ms |
-| base RSS | 54.2 MB | C 1.7, Go 1.8, Python 9.8, Ruby 19.3, .NET 26.0, Node 42.8, Elixir 70.5, Clojure 103.2 MB |
+| startup (wall) | 15.8 ms | C 2.0, Go 2.3, Python 10.0, Node 17.8, .NET 21.5, Ruby 38.4, Elixir 179.0, Clojure 330.0 ms |
+| base RSS | 44.9 MB | C 1.7, Go 1.8, Python 9.8, Ruby 19.3, .NET 26.0, Node 42.8, Elixir 70.5, Clojure 103.2 MB |
 | overall speed — geomean of the 15 rows every column implements | 6.7× the fastest (5/9) | C 1.0 · Go 1.8 · .NET 2.9 · Node 5.3 · Elixir 10.4 · Clojure 29.4 · Ruby 35.8 · Python 51.2 |
 | aggregate single-threaded compute | 3.5× the fastest | C 1.0 · Go 1.4 · .NET 2.0 · Node 4.5 · Elixir 7.2 · Clojure 14.6 · Ruby 25.0 · Python 53.1 |
-| aggregate vs the field's average | **0.58×** | ahead of the field average on 7 of 11 core-compute rows |
+| aggregate vs the field's average | **0.59×** | ahead of the field average on 7 of 11 core-compute rows |
 | rank by row | 1st on `http`; last on — | |
-| `spawn-live` (300k units held alive, each sent a copied message) | 907 ms, 1.42 GB, 2.91 CPU·s | Elixir 662 ms / 924 MB — the only peer; Node 215 ms / 247 MB, .NET 261 ms / 138 MB, Python 1.25 s / 361 MB, Go 466 ms / 847 MB are coroutines on a shared heap |
-| `supervisor` (20k supervised children, a quarter retired and restarted) | 381 ms, 498 MB | Elixir 256 ms / 153 MB — the only peer; no other runtime here has a supervisor |
-| `latency` p99 / p99.9 (20k req/s, 5% of them occupying 500µs) | **71 µs / 291 µs** | Elixir 54 / 66 µs · Go 104 / 106 µs · Python 423 / 479 µs · Node 450 / 643 µs · .NET 629 / 12760 µs — the compute winner has the worst tail |
+| `spawn-live` (300k units held alive, each sent a copied message) | 907 ms, 1.41 GB, 2.91 CPU·s | Elixir 662 ms / 924 MB — the only peer; Node 215 ms / 247 MB, .NET 261 ms / 138 MB, Python 1.25 s / 361 MB, Go 466 ms / 847 MB are coroutines on a shared heap |
+| `supervisor` (20k supervised children, a quarter retired and restarted) | 385 ms, 497 MB | Elixir 256 ms / 153 MB — the only peer; no other runtime here has a supervisor |
+| `latency` p99 / p99.9 (20k req/s, 5% of them occupying 500µs) | **70 µs / 115 µs** | Elixir 54 / 66 µs · Go 104 / 106 µs · Python 423 / 479 µs · Node 450 / 643 µs · .NET 629 / 12760 µs — the compute winner has the worst tail |
 <!-- END STANDINGS -->
 
 ## Read more

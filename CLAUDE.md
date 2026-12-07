@@ -79,6 +79,15 @@ nest run -- chart                # regenerate results/overview.svg from results.
     `[image] install: N sections`, not `nil sections`; if it does not, rebuild the image in that
     worktree (`cargo build -p nest && scripts/build-std-image.sh`) and run the control again.
 
+- **A just-installed binary's RSS is inflated by how its file is cached, not by the runtime**
+  (2026-12-07). Straight after `make install`, brood read 55.6 MB at startup; the SAME bytes
+  read 47 MB copied elsewhere and 45.5 MB once the installed file's pages were dropped and read
+  back. The page cache a write leaves maps into RSS differently from the one readahead fills,
+  and it moved every Brood row's memory column by up to ~10 MB — a refresh run minutes after an
+  install published a "+7% base RSS" that a bisect then chased through 99 commits to nothing.
+  `bench/harness`'s warmup now drops each runtime binary's cached pages first (`dd
+  iflag=nocache count=0`), so this is handled; if a memory figure moves without a cause, check
+  the binary the same way before bisecting.
 - **`wordcount` is bimodal too** (2026-09-02): six invocations of one binary split cleanly
   63.0 / 63.0 / 63.2 against 67.1 / 67.2 / 67.5 — a 7.1% spread with no middle. It read
   +4.7% against the previous column and is not a regression. Same treatment as `regex`

@@ -4,9 +4,9 @@
     "what": "interpreter/VM startup + base memory",
     "langs": {
       "brood": {
-        "wall_ms": 15.2,
-        "rss_kb": 55536,
-        "cpu_pct": 100,
+        "wall_ms": 15.8,
+        "rss_kb": 46024,
+        "cpu_pct": 107,
         "checksum": "0"
       },
       "clojure": {
@@ -64,9 +64,9 @@
     "what": "naive recursion / function-call overhead",
     "langs": {
       "brood": {
-        "wall_ms": 73.4,
-        "rss_kb": 65556,
-        "cpu_pct": 100,
+        "wall_ms": 74.9,
+        "rss_kb": 56764,
+        "cpu_pct": 102,
         "checksum": "9227465"
       },
       "clojure": {
@@ -124,9 +124,9 @@
     "what": "raw iteration (tail recursion vs for-loop)",
     "langs": {
       "brood": {
-        "wall_ms": 54.1,
-        "rss_kb": 68556,
-        "cpu_pct": 101,
+        "wall_ms": 55.5,
+        "rss_kb": 61528,
+        "cpu_pct": 98,
         "checksum": "449999985000000"
       },
       "clojure": {
@@ -184,8 +184,8 @@
     "what": "higher-order fold over a range",
     "langs": {
       "brood": {
-        "wall_ms": 18.3,
-        "rss_kb": 64544,
+        "wall_ms": 18.7,
+        "rss_kb": 56312,
         "cpu_pct": 100,
         "checksum": "12499997500000"
       },
@@ -244,9 +244,9 @@
     "what": "integer arithmetic (trial division)",
     "langs": {
       "brood": {
-        "wall_ms": 43.4,
-        "rss_kb": 76016,
-        "cpu_pct": 107,
+        "wall_ms": 44.1,
+        "rss_kb": 74944,
+        "cpu_pct": 104,
         "checksum": "13848"
       },
       "clojure": {
@@ -304,9 +304,9 @@
     "what": "integer arithmetic + tight inner loop",
     "langs": {
       "brood": {
-        "wall_ms": 80.3,
-        "rss_kb": 76068,
-        "cpu_pct": 101,
+        "wall_ms": 81.9,
+        "rss_kb": 66024,
+        "cpu_pct": 103,
         "checksum": "442"
       },
       "clojure": {
@@ -364,9 +364,9 @@
     "what": "floating-point math (escape iterations)",
     "langs": {
       "brood": {
-        "wall_ms": 78.8,
-        "rss_kb": 76040,
-        "cpu_pct": 105,
+        "wall_ms": 80.0,
+        "rss_kb": 63836,
+        "cpu_pct": 106,
         "checksum": "6129302"
       },
       "clojure": {
@@ -424,8 +424,8 @@
     "what": "nested loops + indexing (integer NxN)",
     "langs": {
       "brood": {
-        "wall_ms": 73.6,
-        "rss_kb": 95184,
+        "wall_ms": 74.9,
+        "rss_kb": 100300,
         "cpu_pct": 116,
         "checksum": "654353666"
       },
@@ -484,9 +484,9 @@
     "what": "string building (join) + length",
     "langs": {
       "brood": {
-        "wall_ms": 24.8,
-        "rss_kb": 73644,
-        "cpu_pct": 100,
+        "wall_ms": 25.0,
+        "rss_kb": 64756,
+        "cpu_pct": 104,
         "checksum": "3388889"
       },
       "clojure": {
@@ -544,9 +544,9 @@
     "what": "hash-map build (immutable vs mutable)",
     "langs": {
       "brood": {
-        "wall_ms": 53.1,
-        "rss_kb": 84292,
-        "cpu_pct": 104,
+        "wall_ms": 54.1,
+        "rss_kb": 74400,
+        "cpu_pct": 100,
         "checksum": "374854840"
       },
       "clojure": {
@@ -604,9 +604,9 @@
     "what": "allocation / GC pressure (build+walk trees)",
     "langs": {
       "brood": {
-        "wall_ms": 67.4,
-        "rss_kb": 91012,
-        "cpu_pct": 110,
+        "wall_ms": 68.4,
+        "rss_kb": 102348,
+        "cpu_pct": 109,
         "checksum": "1638200"
       },
       "clojure": {
@@ -664,9 +664,9 @@
     "what": "sort a list of ints + checksum walk",
     "langs": {
       "brood": {
-        "wall_ms": 79.0,
-        "rss_kb": 203908,
-        "cpu_pct": 101,
+        "wall_ms": 81.1,
+        "rss_kb": 196112,
+        "cpu_pct": 100,
         "checksum": "46468819"
       },
       "clojure": {
@@ -724,9 +724,9 @@
     "what": "backtracking recursion \u2014 count N-queens solutions",
     "langs": {
       "brood": {
-        "wall_ms": 63.9,
-        "rss_kb": 96564,
-        "cpu_pct": 111,
+        "wall_ms": 65.4,
+        "rss_kb": 106372,
+        "cpu_pct": 112,
         "checksum": "724"
       },
       "clojure": {
@@ -784,9 +784,9 @@
     "what": "error handling \u2014 raise + recover a value N times",
     "langs": {
       "brood": {
-        "wall_ms": 37.0,
-        "rss_kb": 84996,
-        "cpu_pct": 114,
+        "wall_ms": 40.2,
+        "rss_kb": 74036,
+        "cpu_pct": 105,
         "checksum": "9900000"
       },
       "clojure": {
@@ -838,9 +838,9 @@
     "what": "error propagation \u2014 throw 50 frames deep, catch at top",
     "langs": {
       "brood": {
-        "wall_ms": 56.9,
-        "rss_kb": 84176,
-        "cpu_pct": 111,
+        "wall_ms": 58.2,
+        "rss_kb": 74336,
+        "cpu_pct": 107,
         "checksum": "2475000"
       },
       "clojure": {
@@ -892,9 +892,9 @@
     "what": "filter/map/reduce pipeline over a range",
     "langs": {
       "brood": {
-        "wall_ms": 22.3,
-        "rss_kb": 76912,
-        "cpu_pct": 105,
+        "wall_ms": 23.0,
+        "rss_kb": 68108,
+        "cpu_pct": 100,
         "checksum": "155553889038886"
       },
       "clojure": {
@@ -946,8 +946,8 @@
     "what": "deep double-recursion (Ackermann ack(3,9))",
     "langs": {
       "brood": {
-        "wall_ms": 350.4,
-        "rss_kb": 69872,
+        "wall_ms": 350.1,
+        "rss_kb": 72984,
         "cpu_pct": 100,
         "checksum": "24558"
       },
@@ -1006,9 +1006,9 @@
     "what": "Sieve of Eratosthenes (mutable array vs Table)",
     "langs": {
       "brood": {
-        "wall_ms": 41.0,
-        "rss_kb": 76256,
-        "cpu_pct": 100,
+        "wall_ms": 42.4,
+        "rss_kb": 65432,
+        "cpu_pct": 102,
         "checksum": "78498"
       },
       "clojure": {
@@ -1066,9 +1066,9 @@
     "what": "read-modify-write churn on a map (deep CHAMP)",
     "langs": {
       "brood": {
-        "wall_ms": 57.3,
-        "rss_kb": 131640,
-        "cpu_pct": 103,
+        "wall_ms": 59.3,
+        "rss_kb": 137224,
+        "cpu_pct": 105,
         "checksum": "30039386344"
       },
       "clojure": {
@@ -1120,9 +1120,9 @@
     "what": "floating-point physics sim (N-body)",
     "langs": {
       "brood": {
-        "wall_ms": 105.1,
-        "rss_kb": 116904,
-        "cpu_pct": 113,
+        "wall_ms": 106.4,
+        "rss_kb": 113328,
+        "cpu_pct": 112,
         "checksum": "-169078071"
       },
       "clojure": {
@@ -1180,9 +1180,9 @@
     "what": "JSON encode+parse round-trip (pure-Brood vs native)",
     "langs": {
       "brood": {
-        "wall_ms": 54.1,
-        "rss_kb": 129616,
-        "cpu_pct": 160,
+        "wall_ms": 55.1,
+        "rss_kb": 123388,
+        "cpu_pct": 161,
         "checksum": "1489952542"
       },
       "clojure": {
@@ -1234,9 +1234,9 @@
     "what": "regex full-match count (pure-Brood vs native)",
     "langs": {
       "brood": {
-        "wall_ms": 35.9,
-        "rss_kb": 101364,
-        "cpu_pct": 118,
+        "wall_ms": 37.7,
+        "rss_kb": 87796,
+        "cpu_pct": 114,
         "checksum": "10000"
       },
       "clojure": {
@@ -1288,9 +1288,9 @@
     "what": "base64 encode+decode (pure-Brood vs native)",
     "langs": {
       "brood": {
-        "wall_ms": 38.3,
-        "rss_kb": 120996,
-        "cpu_pct": 108,
+        "wall_ms": 38.8,
+        "rss_kb": 114548,
+        "cpu_pct": 105,
         "checksum": "12081249"
       },
       "clojure": {
@@ -1342,9 +1342,9 @@
     "what": "lightweight concurrent units + result collection",
     "langs": {
       "brood": {
-        "wall_ms": 38.9,
-        "rss_kb": 115048,
-        "cpu_pct": 566,
+        "wall_ms": 40.5,
+        "rss_kb": 116360,
+        "cpu_pct": 576,
         "checksum": "6100000"
       },
       "clojure": {
@@ -1396,9 +1396,9 @@
     "what": "hold N units alive, then wake each with a copied message",
     "langs": {
       "brood": {
-        "wall_ms": 921.9,
-        "rss_kb": 1489408,
-        "cpu_pct": 316,
+        "wall_ms": 922.4,
+        "rss_kb": 1479800,
+        "cpu_pct": 315,
         "checksum": "36300000"
       },
       "elixir": {
@@ -1438,19 +1438,19 @@
     "what": "latency under a fixed arrival rate, 5% of requests occupying 500us each",
     "langs": {
       "brood": {
-        "wall_ms": 2539.8,
-        "rss_kb": 224480,
+        "wall_ms": 2545.3,
+        "rss_kb": 207652,
         "cpu_pct": 189,
         "checksum": "168000000",
         "metrics": {
-          "fat_units": 159727,
-          "fat_measured_us": 503,
+          "fat_units": 158430,
+          "fat_measured_us": 491,
           "ordinary_n": 47500,
           "p50_us": 14,
-          "p99_us": 71,
-          "p999_us": 291,
-          "max_us": 2343,
-          "sustained_rps": 19944
+          "p99_us": 70,
+          "p999_us": 115,
+          "max_us": 1209,
+          "sustained_rps": 19947
         }
       },
       "elixir": {
@@ -1540,8 +1540,8 @@
     "what": "supervise N children, then retire a quarter and let the supervisor restart them",
     "langs": {
       "brood": {
-        "wall_ms": 396.5,
-        "rss_kb": 509640,
+        "wall_ms": 401.1,
+        "rss_kb": 509200,
         "cpu_pct": 164,
         "checksum": "25000"
       },
@@ -1558,9 +1558,9 @@
     "what": "parallel fib \u2014 100 computed at once across cores",
     "langs": {
       "brood": {
-        "wall_ms": 187.1,
-        "rss_kb": 88460,
-        "cpu_pct": 1035,
+        "wall_ms": 191.4,
+        "rss_kb": 91560,
+        "cpu_pct": 1047,
         "checksum": "134626900"
       },
       "clojure": {
@@ -1612,9 +1612,9 @@
     "what": "concurrent HTTP \u2014 N in-flight GETs to a local server",
     "langs": {
       "brood": {
-        "wall_ms": 93.7,
-        "rss_kb": 234376,
-        "cpu_pct": 563,
+        "wall_ms": 98.6,
+        "rss_kb": 213764,
+        "cpu_pct": 539,
         "checksum": "500"
       },
       "clojure": {
@@ -1666,8 +1666,8 @@
     "what": "message round-trip latency \u2014 two units bounce a token N times",
     "langs": {
       "brood": {
-        "wall_ms": 149.6,
-        "rss_kb": 90664,
+        "wall_ms": 151.4,
+        "rss_kb": 84296,
         "cpu_pct": 105,
         "checksum": "100000"
       },
@@ -1720,9 +1720,9 @@
     "what": "N-process ring \u2014 token travels N*5000 hops",
     "langs": {
       "brood": {
-        "wall_ms": 542.8,
-        "rss_kb": 123236,
-        "cpu_pct": 107,
+        "wall_ms": 538.8,
+        "rss_kb": 128660,
+        "cpu_pct": 106,
         "checksum": "1000000"
       },
       "clojure": {
