@@ -470,16 +470,30 @@ into this measurement. Both are the isolation knobs."
              :cpu cpu
              :out (string/trim (regex/replace (get p :stdout "") ansi-re ""))}))))))
 
+(defn- settle-page-cache (binary)
+  ;; drop `binary`'s pages from the page cache (GNU dd's `iflag=nocache count=0`), so they are
+  ;; read back by readahead as a long-installed binary's are; nothing when dd cannot run
+  (when-let (path (if (string/starts-with? binary "/") binary (os/which binary)))
+    (run-cmd "dd" [(str "if=" path) "iflag=nocache" "count=0" "status=none"] {:timeout-ms 10000})))
+
 (defn warmup (langs timeout ctx hooks)
   "One discarded `startup` run per language, before anything is measured. It takes
 once-per-binary cold-start costs out of the measured runs — for Brood, the first run after
 a rebuild populates its boot cache (~50 ms / ~29 MB against ~12 ms / ~19 MB warm), and
 since the RSS reported is the MAX across runs, that populate run would land in the memory
-column and only there. Every language gets the same discarded run."
+column and only there. Every language gets the same discarded run.
+
+Before it, each runtime binary's pages leave the page cache. A binary written moments ago (a
+`make install`, a compiled column's build) is cached as the write left it, and its mapped text
+counts into RSS very differently from the readahead-filled cache a long-installed binary has:
+brood read 55.6 MB at startup straight after an install and 45.5 MB once its cache was
+re-read (2026-12-07), so every Brood row's memory carried ~10 MB of where the file's pages
+came from."
   (say hooks "## warmup — one discarded run per language (populates cold caches)")
   (doseq (lang langs)
     (let (path (bench-path lang "startup"))
       (when (file/exists? path)
+        (settle-page-cache (first (lang-cmd lang path ctx)))
         (run-once (lang-cmd lang path ctx) 0 timeout (lang-env lang))
         (say hooks (str "  " (string/pad-right lang 8) " warmed"))))))
 
