@@ -222,7 +222,7 @@ benchmark runs there at all, and a column from another box would not be comparab
 
 ```sh
 # 0. Quiet box: no builds, suites or other sessions' work while this runs (tens of minutes).
-cd ~/src/broodlang/brood && git pull --ff-only
+cd /data/src/broodlang/brood && git pull --ff-only
 make install INSTALL_FEATURES='$(RUN_FEATURES)'      # the LEAN build, literally this spelling
 brood --version                                       # e.g. "brood 0.52.0 (be4836c)": note it
 cd <this repo> && git pull --ff-only
