@@ -17,8 +17,7 @@ normalised to each row's first appearance so rows spanning 20 ms and 5 s share a
 Caveats it prints rather than hides: the field drifts ~10% run to run, so read shapes and
 not wiggles; and `startup`'s RSS is bimodal (a cold expanded-prelude boot costs ~42 MB
 against ~23 MB warm), so that row tracks boot-cache state at least as much as it tracks the
-runtime's footprint."
-  (:use bench/json-out))
+runtime's footprint.")
 
 ;; Rows worth trending: the concurrency story a field-wide scalar cannot show, plus a couple
 ;; of compute rows as controls (if everything moves together it was the machine).

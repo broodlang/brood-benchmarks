@@ -7,7 +7,6 @@ and the doc could in principle disagree about what \"aggregate\" means.
 
 `bench/harness` deliberately does **not** use this: it is the measuring half and must not
 depend on the reporting half. Both read `bench/rows`, which is data."
-  (:use bench/rows)
   (:use bench/json-out))
 
 (def results-path "results/results.json")
